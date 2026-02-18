@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siri Sri Churakanti — ML Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Sora:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090f;
+      --surface: #11111a;
+      --surface2: #1a1a28;
+      --border: rgba(120, 100, 255, 0.12);
+      --accent: #7c6fff;
+      --accent2: #38d9a9;
+      --accent3: #f76c6c;
+      --text: #e8e6f0;
+      --muted: #8a87a0;
+      --serif: 'DM Serif Display', serif;
+      --mono: 'DM Mono', monospace;
+      --sans: 'Sora', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    .orb { position: fixed; border-radius: 50%; filter: blur(100px); pointer-events: none; z-index: 0; }
+    .orb-1 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(124,111,255,0.12) 0%, transparent 70%); top: -100px; left: -100px; animation: drift 18s ease-in-out infinite alternate; }
+    .orb-2 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(56,217,169,0.08) 0%, transparent 70%); bottom: 10%; right: -80px; animation: drift 22s ease-in-out infinite alternate-reverse; }
+    @keyframes drift { from { transform: translate(0, 0); } to { transform: translate(40px, 30px); } }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 18px 6vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(9,9,15,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 2.4rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    section {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 6vw;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding-top: 80px;
+      text-align: center;
+    }
+    .hero-inner { max-width: 780px; }
+    .hero-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(124,111,255,0.3);
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.8s ease both;
+    }
+    h1.hero-name {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.2em;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+    h1.hero-name em { font-style: italic; color: var(--accent); }
+    .hero-sub {
+      font-family: var(--sans);
+      font-weight: 300;
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      justify-content: center;
+      margin-bottom: 2.8rem;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+    .pill {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 6px;
+      letter-spacing: 0.06em;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.4s ease both;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.25s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 0 28px rgba(124,111,255,0.3); }
+    .btn-primary:hover { background: #9489ff; box-shadow: 0 0 40px rgba(124,111,255,0.5); transform: translateY(-2px); }
+    .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+    .btn-ghost:hover { color: var(--text); border-color: var(--accent); }
+
+    /* ── STATS ── */
+    .stats-bar {
+      max-width: 1100px;
+      margin: 0 auto 100px;
+      padding: 0 6vw;
+      position: relative;
+      z-index: 1;
+    }
+    .stats-inner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .stat { padding: 28px 24px; background: var(--surface); text-align: center; }
+    .stat-num { font-family: var(--serif); font-size: 2.4rem; color: var(--accent); line-height: 1; margin-bottom: 4px; }
+    .stat-label { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+    /* ── SECTION HEADERS ── */
+    .section-wrap { padding: 100px 0; position: relative; z-index: 1; }
+    .section-label { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent2); margin-bottom: 0.8rem; }
+    h2.section-title { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 3rem; }
+
+    /* ── TIMELINE ── */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 0; width: 1px; background: linear-gradient(to bottom, var(--accent), transparent); }
+    .timeline-item { position: relative; margin-bottom: 3rem; padding-left: 1.6rem; }
+    .timeline-item::before { content: ''; position: absolute; left: -2.4rem; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    .tl-meta { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 0.4rem; }
+    .tl-title { font-family: var(--sans); font-weight: 600; font-size: 1.05rem; margin-bottom: 0.15rem; }
+    .tl-org { font-size: 0.85rem; color: var(--accent); margin-bottom: 0.7rem; }
+    .tl-bullets { list-style: none; font-size: 0.88rem; color: var(--muted); }
+    .tl-bullets li { padding: 3px 0 3px 1rem; position: relative; }
+    .tl-bullets li::before { content: '›'; position: absolute; left: 0; color: var(--accent2); }
+    .highlight { color: var(--text); font-weight: 600; }
+
+    /* ── PROJECTS ── */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transform: scaleX(0); transform-origin: left; transition: transform 0.35s; }
+    .project-card:hover { border-color: rgba(124,111,255,0.3); transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+    .project-card:hover::before { transform: scaleX(1); }
+    .project-tag { display: inline-block; font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 3px 10px; border-radius: 4px; margin-bottom: 1rem; }
+    .tag-ieee { background: rgba(124,111,255,0.15); color: var(--accent); }
+    .tag-cv   { background: rgba(56,217,169,0.12);  color: var(--accent2); }
+    .tag-rl   { background: rgba(247,108,108,0.12); color: var(--accent3); }
+    .tag-ml   { background: rgba(255,180,0,0.12);   color: #ffb400; }
+    .project-title { font-family: var(--serif); font-size: 1.2rem; margin-bottom: 0.6rem; line-height: 1.3; }
+    .project-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.2rem; line-height: 1.65; }
+    .project-metric { display: inline-block; background: rgba(56,217,169,0.1); border: 1px solid rgba(56,217,169,0.2); border-radius: 6px; padding: 4px 10px; font-family: var(--mono); font-size: 0.72rem; color: var(--accent2); margin-bottom: 1rem; }
+    .project-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tool-tag { font-family: var(--mono); font-size: 0.65rem; color: var(--muted); background: var(--surface2); padding: 3px 8px; border-radius: 4px; }
+    .project-link { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--mono); font-size: 0.7rem; color: var(--accent); text-decoration: none; margin-top: 1rem; letter-spacing: 0.06em; }
+    .project-link:hover { text-decoration: underline; }
+
+    /* ── SKILLS ── */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .skill-group { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 22px; }
+    .skill-group-title { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .skill-chip { font-size: 0.78rem; background: var(--surface2); border: 1px solid var(--border); border-radius: 5px; padding: 4px 10px; color: var(--muted); transition: all 0.2s; }
+    .skill-chip:hover { color: var(--text); border-color: var(--accent); }
+
+    /* ── PUBLICATIONS ── */
+    .pub-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 24px 28px; margin-bottom: 1rem; display: flex; gap: 1.5rem; align-items: flex-start; transition: border-color 0.25s; }
+    .pub-card:hover { border-color: rgba(124,111,255,0.3); }
+    .pub-num { font-family: var(--serif); font-size: 2.5rem; color: var(--border); line-height: 1; flex-shrink: 0; min-width: 2rem; }
+    .pub-badge { display: inline-block; font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; background: rgba(124,111,255,0.15); color: var(--accent); padding: 3px 10px; border-radius: 100px; margin-bottom: 0.5rem; }
+    .pub-title { font-family: var(--sans); font-weight: 600; font-size: 0.95rem; margin-bottom: 0.3rem; line-height: 1.4; }
+    .pub-venue { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); margin-bottom: 0.6rem; }
+    .pub-link { font-family: var(--mono); font-size: 0.68rem; color: var(--accent2); text-decoration: none; letter-spacing: 0.06em; }
+    .pub-link:hover { text-decoration: underline; }
+
+    /* ── CONTACT ── */
+    .contact-section { text-align: center; padding: 100px 0 120px; }
+    .contact-section p { font-size: 1rem; color: var(--muted); max-width: 500px; margin: 0 auto 2.5rem; }
+    .contact-links { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; }
+    .contact-link { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-decoration: none; padding: 12px 22px; border: 1px solid var(--border); border-radius: 8px; transition: all 0.25s; }
+    .contact-link:hover { color: var(--text); border-color: var(--accent); background: rgba(124,111,255,0.06); }
+
+    footer { text-align: center; padding: 24px; border-top: 1px solid var(--border); font-family: var(--mono); font-size: 0.68rem; color: var(--muted); position: relative; z-index: 1; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .section-divider { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); margin: 0 auto; max-width: 1100px; padding: 0 6vw; }
+
+    @media (max-width: 640px) { .nav-links { display: none; } .pub-card { flex-direction: column; gap: 0.5rem; } .pub-num { font-size: 1.5rem; } }
+  </style>
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <!-- NAV — only churakanti.github.io in logo, internal section links in nav -->
+  <nav>
+    <a href="https://churakanti.github.io" class="nav-logo">churakanti<span>.github.io</span></a>
+    <ul class="nav-links">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+      <div class="hero-tag">Available · OPT Eligible · Southfield, MI</div>
+      <h1 class="hero-name">Siri Sri<br><em>Churakanti</em></h1>
+      <p class="hero-sub">Machine Learning Engineer · Computer Vision · Evolutionary Optimization<br>MS Computer Science, Lawrence Technological University</p>
+      <div class="hero-pills">
+        <span class="pill">PyTorch</span>
+        <span class="pill">TensorFlow</span>
+        <span class="pill">Computer Vision</span>
+        <span class="pill">Deep Learning</span>
+        <span class="pill">LLM Agents</span>
+        <span class="pill">DEAP</span>
+        <span class="pill">IEEE Published</span>
+      </div>
+      <div class="hero-btns">
+        <a href="https://ieeexplore.ieee.org/document/11103665" target="_blank" class="btn btn-primary">↗ IEEE Publication</a>
+        <a href="#projects" class="btn btn-ghost">View Projects</a>
+        <a href="#contact" class="btn btn-ghost">Contact</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar reveal">
+    <div class="stats-inner">
+      <div class="stat"><div class="stat-num">98.97%</div><div class="stat-label">CV Accuracy Achieved</div></div>
+      <div class="stat"><div class="stat-num">3.47mL</div><div class="stat-label">Best MAE (Visual Regression)</div></div>
+      <div class="stat"><div class="stat-num">95%</div><div class="stat-label">Neural Net Accuracy</div></div>
+      <div class="stat"><div class="stat-num">2×</div><div class="stat-label">IEEE Publications</div></div>
+      <div class="stat"><div class="stat-num">3yr</div><div class="stat-label">Work Authorization</div></div>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div class="section-divider"></div>
+  <section>
+    <div class="section-wrap" id="experience">
+      <div class="section-label reveal">Professional Experience</div>
+      <h2 class="section-title reveal">Where I've Built<br><em style="font-style:italic;color:var(--accent)">Things That Work</em></h2>
+      <div class="timeline">
+
+        <div class="timeline-item reveal">
+          <div class="tl-meta">Sep 2024 — Present</div>
+          <div class="tl-title">Research Assistant — Computer Vision & Deep Learning</div>
+          <div class="tl-org">Lawrence Technological University · Supervisor: Prof. CJ Chung</div>
+          <ul class="tl-bullets">
+            <li>Built a visual regression system predicting liquid volume (mL) from images using <span class="highlight">ResNet50 & EfficientNet-B0</span> with custom regression heads.</li>
+            <li>Designed an <span class="highlight">ES(1+1) hyperparameter optimization workflow</span> achieving <span class="highlight">98.97% accuracy (3.47 mL MAE)</span> on OR domain vs. manual and random baselines.</li>
+            <li>Implemented full pipeline: HEIC→JPG, label extraction, normalization, training, and cross-domain evaluation.</li>
+            <li>Tools: PyTorch, Keras 3.0, TensorFlow, CUDA, Pandas, NumPy, DEAP, Jupyter.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="tl-meta">Jan 2025 — May 2025</div>
+          <div class="tl-title">Teaching Assistant — Machine Learning & Calculus Lab</div>
+          <div class="tl-org">Lawrence Technological University</div>
+          <ul class="tl-bullets">
+            <li>Developed Python tutorials and ML study materials; led weekly lab sessions for <span class="highlight">50+ undergraduate students</span>.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="tl-meta">2025</div>
+          <div class="tl-title">Assistant Instructor — AI Robotics Workshop (Taiwan Collaboration)</div>
+          <div class="tl-org">International Workshop</div>
+          <ul class="tl-bullets">
+            <li>Guided international students through machine learning, deep learning, and autonomous navigation using MODI robots.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <div class="section-divider"></div>
+  <section>
+    <div class="section-wrap" id="projects">
+      <div class="section-label reveal">Research & Engineering</div>
+      <h2 class="section-title reveal">Selected<br><em style="font-style:italic;color:var(--accent2)">Projects</em></h2>
+      <div class="projects-grid">
+
+        <div class="project-card reveal">
+          <span class="project-tag tag-ieee">IEEE Published</span>
+          <div class="project-title">4-Class Spiral Classification via Evolutionary Computation</div>
+          <div class="project-metric">✦ 95% Accuracy · First Author</div>
+          <div class="project-desc">Led a team of 4 to optimize deep neural networks using DEAP-based genetic algorithms. Tuned neurons, activation functions, learning rate, and batch size through evolutionary search. Visualized decision boundaries and loss convergence.</div>
+          <div class="project-tools">
+            <span class="tool-tag">TensorFlow/Keras</span><span class="tool-tag">DEAP</span><span class="tool-tag">Jupyter</span><span class="tool-tag">Matplotlib</span>
+          </div>
+          <a href="https://ieeexplore.ieee.org/document/11103665" target="_blank" class="project-link">↗ IEEE Paper</a>
+        </div>
+
+        <div class="project-card reveal">
+          <span class="project-tag tag-cv">Computer Vision</span>
+          <div class="project-title">Fingerprint Biometric Recognition Using Deep Learning</div>
+          <div class="project-metric">✦ VGG16 · ResNet50 · EfficientNet</div>
+          <div class="project-desc">Applied pretrained CNNs with transfer learning and data augmentation to study fingerprint individuality across binary and multi-class classification tasks.</div>
+          <div class="project-tools">
+            <span class="tool-tag">PyTorch</span><span class="tool-tag">TensorFlow/Keras</span><span class="tool-tag">Transfer Learning</span>
+          </div>
+          <a href="https://www.robofest.net/cj/fingerprint2024k.pdf" target="_blank" class="project-link">↗ Publication</a>
+        </div>
+
+        <div class="project-card reveal">
+          <span class="project-tag tag-rl">Reinforcement Learning</span>
+          <div class="project-title">Atari Breakout Agent — LLMs + DQN</div>
+          <div class="project-metric">✦ GPT-4 + Llama Hybrid System</div>
+          <div class="project-desc">Implemented a Deep Q-Network (DQN) with CNN-based state processing. Integrated GPT-4 and Llama via OpenAI API and Hugging Face for trajectory prediction and real-time paddle control.</div>
+          <div class="project-tools">
+            <span class="tool-tag">Python</span><span class="tool-tag">OpenAI API</span><span class="tool-tag">Hugging Face</span><span class="tool-tag">ALE</span>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <span class="project-tag tag-ml">Evolutionary ML</span>
+          <div class="project-title">Heart Disease Prediction — ES Hyperparameter Optimization</div>
+          <div class="project-metric">✦ 86%+ Accuracy · Cleveland UCI Dataset</div>
+          <div class="project-desc">Built a Keras DNN on 297 clinical samples. Applied ES(1+1) and ES(N+M) across architecture and training params — ES(N+M) converged faster than DEAP genetic baseline.</div>
+          <div class="project-tools">
+            <span class="tool-tag">Keras</span><span class="tool-tag">DEAP</span><span class="tool-tag">Python</span><span class="tool-tag">Pandas</span>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <span class="project-tag tag-cv">Computer Vision</span>
+          <div class="project-title">Advanced Image Processing Pipeline</div>
+          <div class="project-metric">✦ Augmentation · Segmentation Toolkit</div>
+          <div class="project-desc">Developed a modular toolkit for dataset augmentation — resize, crop, segmentation — using matrix-based and random cropping methods to expand training sets while preserving quality.</div>
+          <div class="project-tools">
+            <span class="tool-tag">Python</span><span class="tool-tag">OpenCV</span><span class="tool-tag">PIL/Pillow</span><span class="tool-tag">NumPy</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <div class="section-divider"></div>
+  <section>
+    <div class="section-wrap" id="publications">
+      <div class="section-label reveal">Research Output</div>
+      <h2 class="section-title reveal">Publications</h2>
+
+      <div class="pub-card reveal">
+        <div class="pub-num">01</div>
+        <div>
+          <span class="pub-badge">First Author</span>
+          <div class="pub-title">"4-Class Spiral Classification Using Evolutionary Computation"</div>
+          <div class="pub-venue">IEEE Engineering in Information Technology (EIT) Conference — Spring 2025</div>
+          <a href="https://ieeexplore.ieee.org/document/11103665" target="_blank" class="pub-link">↗ View on IEEE Xplore</a>
+        </div>
+      </div>
+
+      <div class="pub-card reveal">
+        <div class="pub-num">02</div>
+        <div>
+          <span class="pub-badge">Co-Author</span>
+          <div class="pub-title">"Exploring Fingerprint Individuality Using Deep Learning"</div>
+          <div class="pub-venue">Robofest Research Publication — 2024</div>
+          <a href="https://www.robofest.net/cj/fingerprint2024k.pdf" target="_blank" class="pub-link">↗ Read the Paper</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <div class="section-divider"></div>
+  <section>
+    <div class="section-wrap" id="skills">
+      <div class="section-label reveal">Technical Toolkit</div>
+      <h2 class="section-title reveal">Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-group reveal">
+          <div class="skill-group-title">Programming</div>
+          <div class="skill-list"><span class="skill-chip">Python</span><span class="skill-chip">Java</span><span class="skill-chip">SQL</span><span class="skill-chip">C++</span><span class="skill-chip">JavaScript</span></div>
+        </div>
+        <div class="skill-group reveal">
+          <div class="skill-group-title">ML & AI Frameworks</div>
+          <div class="skill-list"><span class="skill-chip">PyTorch</span><span class="skill-chip">TensorFlow</span><span class="skill-chip">Keras</span><span class="skill-chip">DEAP</span><span class="skill-chip">Hugging Face</span><span class="skill-chip">OpenAI API</span></div>
+        </div>
+        <div class="skill-group reveal">
+          <div class="skill-group-title">AI Domains</div>
+          <div class="skill-list"><span class="skill-chip">Computer Vision</span><span class="skill-chip">CNNs</span><span class="skill-chip">Transfer Learning</span><span class="skill-chip">Evolutionary Algorithms</span><span class="skill-chip">Reinforcement Learning</span><span class="skill-chip">NLP</span><span class="skill-chip">LLM Agents</span></div>
+        </div>
+        <div class="skill-group reveal">
+          <div class="skill-group-title">Data & Visualization</div>
+          <div class="skill-list"><span class="skill-chip">Pandas</span><span class="skill-chip">NumPy</span><span class="skill-chip">Matplotlib</span><span class="skill-chip">Seaborn</span><span class="skill-chip">OpenCV</span><span class="skill-chip">PIL/Pillow</span></div>
+        </div>
+        <div class="skill-group reveal">
+          <div class="skill-group-title">Dev Tools</div>
+          <div class="skill-list"><span class="skill-chip">Git</span><span class="skill-chip">Jupyter</span><span class="skill-chip">Anaconda</span><span class="skill-chip">CUDA</span><span class="skill-chip">Google Colab</span><span class="skill-chip">REST API</span></div>
+        </div>
+        <div class="skill-group reveal">
+          <div class="skill-group-title">Leadership</div>
+          <div class="skill-list"><span class="skill-chip">IEEE Member</span><span class="skill-chip">Research Lead</span><span class="skill-chip">Robofest Judge</span><span class="skill-chip">Workshop Instructor</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <div class="section-divider"></div>
+  <section>
+    <div class="contact-section" id="contact">
+      <div class="section-label reveal">Get In Touch</div>
+      <h2 class="section-title reveal">Let's Connect</h2>
+      <p class="reveal">Open to ML Engineer, Computer Vision, and Data Science roles. 3 years OPT work authorization (F-1 STEM eligible) — no immediate H-1B sponsorship required.</p>
+      <div class="contact-links reveal">
+        <a href="mailto:schurakan@ltu.edu" class="contact-link">✉ Email</a>
+        <a href="https://linkedin.com/in/siri-sri-churakanti-3487942b4/" target="_blank" class="contact-link">↗ LinkedIn</a>
+        <a href="https://github.com/churakanti" target="_blank" class="contact-link">⌥ GitHub</a>
+        <a href="https://ieeexplore.ieee.org/document/11103665" target="_blank" class="contact-link">⊕ IEEE Paper</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Siri Sri Churakanti · <a href="https://churakanti.github.io" style="color:var(--accent);text-decoration:none;">churakanti.github.io</a></p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
